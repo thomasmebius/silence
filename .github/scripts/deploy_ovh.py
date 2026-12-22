@@ -21,6 +21,8 @@ FILES = (
     "og-image.jpg",
     "sounds/goutte.wav",
     "icons/icon-1024.png",
+    "robots.txt",
+    "sitemap.xml",
     "index.html",
     "sw.js",
 )
@@ -53,21 +55,16 @@ with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8") as f:
         with client.open_sftp() as sftp:
             remote_dir = sftp.normalize(".")
             print("SFTP : dossier d'arrivée =", remote_dir.rstrip("/").split("/")[-1])
-            if mode == "verify":
-                for candidate in ("index.html", "meditation/index.html", "mebius.cc/meditation/index.html"):
-                    try:
-                        sftp.stat(candidate)
-                        exists = True
-                    except OSError:
-                        exists = False
-                    print("SFTP : fichier présent", candidate, exists)
+            # Le compte dédié peut présenter sa racine comme / dans une session restreinte.
+            if remote_dir != "/" and pathlib.PurePosixPath(remote_dir).name != "silence.mebius.agency":
+                raise SystemExit("Dossier SFTP inattendu, publication annulée.")
             with sftp.open("index.html", "rb") as remote_index:
                 sample = remote_index.read(8192).decode("utf-8", errors="replace")
             is_silence = "<title>silence." in sample and "manifest.webmanifest" in sample
             print("SFTP : signature silence. dans index.html =", is_silence)
             if not is_silence:
                 raise SystemExit("Sécurité : le dossier SFTP ne contient pas silence.")
-            print("Connexion SFTP vérifiée. Dossier cible : meditation")
+            print("Connexion SFTP vérifiée. Dossier cible : silence.mebius.agency")
             if mode == "verify":
                 print("MODE VÉRIFICATION : aucun fichier envoyé.")
             else:

@@ -1,9 +1,9 @@
 <div align="center">
-  <a href="https://mebius.cc/meditation/"><img src="meditation/icons/icon-512.png" width="116" alt="silence." /></a>
+  <a href="https://silence.mebius.agency/"><img src="meditation/icons/icon-512.png" width="116" alt="silence." /></a>
   <h1>silence.</h1>
   <p><em>Un moment à soi.</em></p>
   <p>Une méditation sans distraction. Un repère sonore, puis la liberté de continuer.</p>
-  <p><a href="https://mebius.cc/meditation/"><strong>Ouvrir silence.</strong></a> &nbsp;·&nbsp; <a href="https://github.com/fanthomas/silence/releases">Versions</a></p>
+  <p><a href="https://silence.mebius.agency/"><strong>Ouvrir silence.</strong></a> &nbsp;·&nbsp; <a href="https://github.com/fanthomas/silence/releases">Versions</a></p>
   <a href="https://github.com/fanthomas/silence/releases/latest"><img alt="Dernière version" src="https://img.shields.io/github/v/release/fanthomas/silence?color=b59a7e&label=version&style=flat-square" /></a>
   <a href="LICENSE"><img alt="AGPL-3.0" src="https://img.shields.io/badge/licence-AGPL--3.0-b59a7e?style=flat-square" /></a>
 </div>
@@ -24,6 +24,6 @@ Avec **silence.**, tu choisis une durée ou tu médites librement, sans regarder
 Une application web installable sur l’écran d’accueil et utilisable hors connexion. **HTML, CSS et JavaScript natifs**, sans framework, sans compte ni collecte de données personnelles.
 
 <div align="center">
-  <p><strong><a href="https://mebius.cc/meditation/">Prendre un moment pour soi</a></strong></p>
+  <p><strong><a href="https://silence.mebius.agency/">Prendre un moment pour soi</a></strong></p>
   <sub><a href="LICENSE">AGPL-3.0</a></sub>
 </div>

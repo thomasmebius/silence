@@ -2,6 +2,13 @@
 
 Les versions officielles de **silence.** sont publiées sur [GitHub Releases](https://github.com/fanthomas/silence/releases).
 
+## [3.16.4] - 2026-12-22
+
+- L’application est désormais publiée à la racine de https://silence.mebius.agency/.
+- Les liens de partage, l’adresse canonique et le sitemap utilisent le nouveau sous-domaine.
+- Le mode hors connexion utilise directement la racine pour éviter la redirection de index.html.
+- Les réglages restent locaux à chaque adresse. Pour utiliser la nouvelle adresse depuis l’écran d’accueil, installez l’application depuis le sous-domaine.
+
 ## [3.16.2] - 2026-11-19
 
 - Mode libre : les dix nouveaux sons deviennent des repères de 0,9 seconde, d'une seule note, avec attaque et disparition progressives. Ils marquent les dix minutes sans jouer une mélodie complète.

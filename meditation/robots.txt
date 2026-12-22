@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://silence.mebius.agency/sitemap.xml

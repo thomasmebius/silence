@@ -1,7 +1,7 @@
-/* silence. — Cache hors connexion, version 3.16.3 */
+/* silence. — Cache hors connexion, version 3.16.4 */
 'use strict';
-const CACHE = 'silence-v3.16.3';
-const ASSETS = ['./', './index.html', './styles.css?v=3.16.3', './app.js?v=3.16.3', './manifest.webmanifest?v=3.16.3', './icons/icon-192.png?v=3.16.3', './icons/icon-512.png?v=3.16.3', './icons/icon-1024.png?v=3.16.3', './icons/icon-180.png?v=3.16.3', './icons/favicon-32.png?v=3.16.3', './icons/favicon-48.png?v=3.16.3', './favicon.ico?v=3.16.3', './og-image.jpg', './sounds/goutte.wav'];
+const CACHE = 'silence-v3.16.4';
+const ASSETS = ['./', './styles.css?v=3.16.4', './app.js?v=3.16.4', './manifest.webmanifest?v=3.16.4', './icons/icon-192.png?v=3.16.4', './icons/icon-512.png?v=3.16.4', './icons/icon-1024.png?v=3.16.4', './icons/icon-180.png?v=3.16.4', './icons/favicon-32.png?v=3.16.4', './icons/favicon-48.png?v=3.16.4', './favicon.ico?v=3.16.4', './og-image.jpg', './sounds/goutte.wav'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)));
   self.skipWaiting();
@@ -29,10 +29,10 @@ self.addEventListener('fetch', event => {
     event.respondWith(fetch(req).then(response => {
       if (response.ok) {
         const copy = response.clone();
-        void caches.open(CACHE).then(cache => cache.put('./index.html', copy));
+        void caches.open(CACHE).then(cache => cache.put('./', copy));
       }
       return response;
-    }).catch(() => caches.match('./index.html')));
+    }).catch(() => caches.match('./')));
     return;
   }
   event.respondWith(caches.match(req).then(hit => hit || fetch(req)));
