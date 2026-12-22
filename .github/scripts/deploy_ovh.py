@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Déploiement SFTP limité à l'application silence. Aucun fichier distant supprimé."""
+import json
 import os
 import pathlib
 import sys
@@ -53,11 +54,10 @@ with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8") as f:
             look_for_keys=False, allow_agent=False, timeout=25, auth_timeout=25,
         )
         with client.open_sftp() as sftp:
-            remote_dir = sftp.normalize(".")
-            print("SFTP : dossier d'arrivée =", remote_dir.rstrip("/").split("/")[-1])
-            # Le compte dédié peut présenter sa racine comme / dans une session restreinte.
-            if remote_dir != "/" and pathlib.PurePosixPath(remote_dir).name != "silence.mebius.agency":
-                raise SystemExit("Dossier SFTP inattendu, publication annulée.")
+            # OVH peut présenter un chemin virtuel pour ce compte dédié.
+            with sftp.open("manifest.webmanifest", "rb") as manifest:
+                if json.load(manifest).get("name") != "silence.":
+                    raise SystemExit("Manifeste Silence absent du dossier cible.")
             with sftp.open("index.html", "rb") as remote_index:
                 sample = remote_index.read(8192).decode("utf-8", errors="replace")
             is_silence = "<title>silence." in sample and "manifest.webmanifest" in sample
@@ -78,6 +78,11 @@ with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8") as f:
                     sftp.mkdir("sounds")
                 for rel in FILES:
                     sftp.put(str(base / rel), rel, confirm=True)
+                    if rel in ("index.html", "sw.js", "manifest.webmanifest", "robots.txt", "sitemap.xml", "app.js"):
+                        with sftp.open(rel, "rb") as uploaded:
+                            if uploaded.read() != (base / rel).read_bytes():
+                                raise SystemExit(f"Échec de vérification de {rel}")
+                        print("Contenu vérifié :", rel)
                     print("Publié :", rel)
                 print("Déploiement terminé (sans suppression distante).")
     finally:
