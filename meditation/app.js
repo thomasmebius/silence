@@ -611,6 +611,7 @@
         audioNeedsRecovery = true;
         if (phase === 'running' && elapsed() > 4 * 60 * MINUTE) { phase = 'idle'; return; }
         tick();
+        if (phase === 'idle') return;
         if (phase === 'running') beginTicking();
         showNotice('Séance retrouvée. Réactive les sons si tu veux entendre les prochains repères.');
       }
@@ -682,6 +683,7 @@
         if (document.visibilityState === 'visible') {
           if (['running'].includes(phase)) {
             tick();
+            if (phase !== 'running') return;
             void requestWakeLock();
             if (!soundArmed || audioContext?.state === 'suspended') {
               soundArmed = false;
@@ -753,6 +755,7 @@
           brand.removeEventListener('pointerdown', cleanup);
           travel?.cancel();
           brand.style.removeProperty('transform');
+          brand.style.removeProperty('font-size');
           body.classList.remove('is-opening', 'intro-go');
           if (cancelOpening === cleanup) cancelOpening = null;
         };
@@ -765,10 +768,16 @@
           // Le logo se positionne AVANT le premier rendu de l'interface.
           // L'écran de lancement natif Android disparaît au premier rendu ;
           // on laisse ensuite ce logo centré visible avant son déplacement.
+          // Composer le texte directement à sa taille maximale.
+          const target = brand.getBoundingClientRect();
+          brand.style.fontSize = (parseFloat(getComputedStyle(brand).fontSize) * 1.6) + 'px';
           const rect = brand.getBoundingClientRect();
+          const endX = (target.left + target.right - rect.left - rect.right) / 2;
+          const endY = (target.top + target.bottom - rect.top - rect.bottom) / 2;
+          const end = 'translate3d(' + endX + 'px, ' + endY + 'px, 0) scale(0.625)';
           const dx = document.documentElement.clientWidth / 2 - (rect.left + rect.right) / 2;
           const dy = window.innerHeight / 2 - (rect.top + rect.bottom) / 2;
-          const initial = 'translate3d(' + dx + 'px, ' + dy + 'px, 0) scale(1.6)';
+          const initial = 'translate3d(' + dx + 'px, ' + dy + 'px, 0) scale(1)';
           brand.style.transform = initial;
           body.classList.add('is-opening', 'intro-go');
           openingHasPlayed = true;
@@ -782,7 +791,7 @@
             try {
               travel = brand.animate([
                 { transform: initial },
-                { transform: 'translate3d(0px, 0px, 0px) scale(1)' }
+                { transform: end }
               ], {
                 duration: 1800,
                 easing: 'cubic-bezier(.42, 0, .22, 1)',
